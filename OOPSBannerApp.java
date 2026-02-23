@@ -1,63 +1,75 @@
 public class OOPSBannerApp {
 
+    static class CharacterPatternMap {
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
+
+    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] patterns) {
+        for (CharacterPatternMap cp : patterns) {
+            if (cp.getCharacter() == ch) {
+                return cp.getPattern();
+            }
+        }
+        return new String[7];
+    }
+
     public static void main(String[] args) {
 
-        String[] letterO = buildO();
-        String[] letterP = buildP();
-        String[] letterS = buildS();
+        CharacterPatternMap[] patterns = {
+            new CharacterPatternMap('O', new String[]{
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+            }),
+            new CharacterPatternMap('P', new String[]{
+                "**** ",
+                "*   *",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    ",
+                "*    "
+            }),
+            new CharacterPatternMap('S', new String[]{
+                " ****",
+                "*    ",
+                "*    ",
+                " *** ",
+                "    *",
+                "    *",
+                "**** "
+            })
+        };
 
-        String[] banner = new String[7];
+        String word = "OOPS"; // TWO O's here
 
-        // Combine letters row by row
         for (int i = 0; i < 7; i++) {
-            banner[i] = letterO[i] + "   " +
-                        letterO[i] + "   " +
-                        letterP[i] + "   " +
-                        letterS[i];
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+                String[] pattern = getCharacterPattern(ch, patterns);
+                line.append(pattern[i]).append("   "); // extra spacing for clarity
+            }
+
+            System.out.println(line.toString());
         }
-
-        // Print using enhanced for loop
-        for (String line : banner) {
-            System.out.println(line);
-        }
-    }
-
-    // Static method for O
-    public static String[] buildO() {
-        return new String[]{
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        };
-    }
-
-    // Static method for P
-    public static String[] buildP() {
-        return new String[]{
-                "****** ",
-                "*     *",
-                "*     *",
-                "****** ",
-                "*      ",
-                "*      ",
-                "*      "
-        };
-    }
-
-    // Static method for S
-    public static String[] buildS() {
-        return new String[]{
-                " ***** ",
-                "*     *",
-                "*      ",
-                " ***** ",
-                "      *",
-                "*     *",
-                " ***** "
-        };
     }
 }
